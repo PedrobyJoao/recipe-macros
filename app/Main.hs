@@ -4,13 +4,13 @@ import           Calc
 import           Foods
 
 main :: IO ()
-main = do printRecipe myHypercaloric 120
+main = do printRecipe myHypercaloric 125
 
 printRecipe :: Food -> Int -> IO ()
 printRecipe r dose = do
   let d = toDose dose r
   putStrLn $ "Total recipe: \n" ++ prettyPrint r
-  putStrLn $ "Dose of " ++ show dose ++ "g: \n" ++ prettyPrint d
+  putStrLn $ "Serving size: " ++ show dose ++ " \n" ++ prettyPrint d
 
 myHypercaloric :: Food
 myHypercaloric =

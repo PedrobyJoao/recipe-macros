@@ -34,7 +34,7 @@ scaleFood n (Food k c p f fi g) =
 prettyPrint :: Food -> String
 prettyPrint (Food k c p f fi g) =
   "-------------------\n" ++
-  "Total food weight is " ++ showKg g ++ " kg\n\n" ++
+  "Weight: " ++ showKg g ++ " kg\n\n" ++
   "Calories: " ++ show k ++ " kcal\n" ++
   "Carbs: " ++ show c ++ " g\n" ++
   "Proteins: " ++ show p ++ " g\n" ++
