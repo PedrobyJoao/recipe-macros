@@ -1,5 +1,7 @@
 module Calc where
 
+import           Text.Printf (printf)
+
 data Food = Food
   { kcal    :: Int
   , carb    :: Int
@@ -18,8 +20,8 @@ instance Monoid Food where
   mappend = (<>)
 
 -- given a dosage of `n` grams, return the nutri facts for the food
-calcDosage :: Int -> Food -> Food
-calcDosage n food = scaleFood scaleBy food
+toDose :: Int -> Food -> Food
+toDose n food = scaleFood scaleBy food
   where
     numDosages = (grams food) `div` n
     scaleBy = (1 / fromIntegral numDosages)
@@ -28,3 +30,17 @@ scaleFood :: Double -> Food -> Food
 scaleFood n (Food k c p f fi g) =
   let scale x = round (n * fromIntegral x)
   in Food (scale k) (scale c) (scale p) (scale f) (scale fi) (scale g)
+
+prettyPrint :: Food -> String
+prettyPrint (Food k c p f fi g) =
+  "-------------------\n" ++
+  "Total food weight is " ++ showKg g ++ " kg\n\n" ++
+  "Calories: " ++ show k ++ " kcal\n" ++
+  "Carbs: " ++ show c ++ " g\n" ++
+  "Proteins: " ++ show p ++ " g\n" ++
+  "Fat: " ++ show f ++ " g\n" ++
+  "Fiber: " ++ show fi ++ " g\n" ++
+  "-------------------\n"
+
+showKg :: Int -> String
+showKg g = printf "%.3f" (fromIntegral g / 1000 :: Double)
